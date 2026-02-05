@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Dancing Script', cursive;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+        }
+
+        .gif-container {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            margin: 2rem auto;
+            border: 1px solid #333;
+            background-color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .buttons-container {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            position: relative;
+            min-height: 80px;
+        }
+
+        button {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            padding: 0.8rem 2.5rem;
+            background-color: white;
+            color: black;
+            border: 2px solid #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+        }
+
+        #yes-btn {
+            background-color: white;
+            color: black;
+        }
+
+        #no-btn {
+            position: absolute;
+            cursor: not-allowed;
+            background-color: #222;
+            color: white;
+        }
+
+        .message {
+            font-size: 2rem;
+            margin-top: 2rem;
+            min-height: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        .court-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .court-line {
+            position: absolute;
+            background-color: white;
+        }
+
+        .horizontal {
+            width: 100%;
+            height: 1px;
+            top: 50%;
+        }
+
+        .vertical {
+            width: 1px;
+            height: 100%;
+            left: 50%;
+        }
+
+        .three-point {
+            position: absolute;
+            width: 300px;
+            height: 150px;
+            border: 1px solid white;
+            border-radius: 150px 150px 0 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-bottom: none;
+        }
+
+        .key {
+            position: absolute;
+            width: 160px;
+            height: 190px;
+            border: 1px solid white;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-top: none;
+        }
+
+        .hoop {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 1px solid white;
+            border-radius: 50%;
+            bottom: 170px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .gif-container {
+                height: 200px;
+                max-width: 350px;
+            }
+            
+            button {
+                font-size: 1.8rem;
+                padding: 0.6rem 2rem;
+            }
+            
+            .buttons-container {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gif-container {
+                height: 180px;
+                max-width: 300px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                min-height: 150px;
+            }
+            
+            #yes-btn {
+                position: static;
+            }
+        }
+
+        /* Animation for floating basketballs */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        .basketball {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="court-lines">
+        <div class="court-line horizontal"></div>
+        <div class="court-line vertical"></div>
+        <div class="three-point"></div>
+        <div class="key"></div>
+        <div class="hoop"></div>
+    </div>
+
+    <div class="container">
+        <h1>Be My Valentine twan?</h1>
+        <p class="subtitle">Diep Nguyen for the win</p>
+        
+        <div class="gif-container">
+            <!-- First GIF: Jordan celebration -->
+            <img id="valentine-gif" class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Basketball Valentine">
+        </div>
+        
+        <div class="buttons-container">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const message = document.getElementById('message');
+            const valentineGif = document.getElementById('valentine-gif');
+            
+            // Basketball GIFs - using NBA-related gifs
+            
+            const initialGif = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDhseDVsMWhhZXFwenZ2NWQyYnM3cTY3dHc0ZnJobWFlcjBvMnVsMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/8yfIqHvBX2C0E/giphy.gif"; // Michael Jordan
+            const celebrationGif = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcngxYWhoa2lxa2ZsZ3Rhb2xjY29kMXE2anJ4ZG0xdzJ2cDZ0d2FuMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/q5hVhkKwKHDuo/giphy.gif"; // Steph Curry celebration
+            
+            // Set initial GIF
+            valentineGif.src = initialGif;
+            
+            // Function to move the No button
+            function moveNoButton() {
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+                
+                // Calculate available space
+                const maxX = containerRect.width - buttonRect.width - 10;
+                const maxY = containerRect.height - buttonRect.height - 10;
+                
+                // Generate random position
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                // Apply new position
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+            }
+            
+            // Function to create floating basketballs
+            function createBasketballs(count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const ball = document.createElement('div');
+                        ball.className = 'basketball';
+                        ball.innerHTML = '🏀';
+                        
+                        // Random position and animation
+                        ball.style.left = Math.random() * 100 + 'vw';
+                        ball.style.top = '100vh';
+                        ball.style.fontSize = (20 + Math.random() * 30) + 'px';
+                        ball.style.opacity = '0.3';
+                        
+                        // Random animation duration
+                        const duration = 3 + Math.random() * 4;
+                        ball.style.animation = `float ${duration}s linear forwards`;
+                        
+                        document.body.appendChild(ball);
+                        
+                        // Remove after animation
+                        setTimeout(() => {
+                            ball.remove();
+                        }, duration * 1000);
+                    }, i * 300);
+                }
+            }
+            
+            // Event listeners for No button
+            noBtn.addEventListener('mouseenter', moveNoButton);
+            noBtn.addEventListener('touchstart', moveNoButton);
+            
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton();
+                
+                // Basketball-themed rejection messages
+                const messages = [
+                    "Air ball!",
+                    "Valentine that is not the shot!",
+                    "Shot clock violation!",
+                    "Blocked by JAMES!",
+                    "Out of bounds!",
+                    "WHY NOT LET IT FLY!"
+                ];
+                
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                message.textContent = randomMsg;
+                message.classList.add('show');
+                
+                setTimeout(() => {
+                    message.classList.remove('show');
+                }, 1500);
+            });
+            
+            // Event listener for Yes button
+            yesBtn.addEventListener('click', function() {
+                // Change GIF to celebration
+                valentineGif.src = celebrationGif;
+                
+                // Show celebration message
+                const loveMessages = [
+                    "Swoosh! You made my heart score!",
+                    "Nothing but net!",
+                    "Game winner! Be my Valentine!",
+                    "You're my MVP!",
+                    "GREEN FN!"
+                ];
+                
+                const randomLoveMsg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+                message.textContent = randomLoveMsg;
+                message.classList.add('show');
+                
+                // Disable No button
+                noBtn.removeEventListener('mouseenter', moveNoButton);
+                noBtn.removeEventListener('touchstart', moveNoButton);
+                noBtn.style.opacity = '0.3';
+                noBtn.style.cursor = 'default';
+                
+                // Style Yes button for celebration
+                yesBtn.style.backgroundColor = '#ffffff';
+                yesBtn.style.color = '#000000';
+                yesBtn.style.transform = 'scale(1.1)';
+                yesBtn.style.boxShadow = '0 0 20px rgba(255,255,255,0.5)';
+                
+                // Create floating basketballs
+                createBasketballs(15);
+                
+                // Animate court lines
+                const lines = document.querySelectorAll('.court-lines > *');
+                lines.forEach((line, index) => {
+                    setTimeout(() => {
+                        line.style.backgroundColor = '#ffffff';
+                        line.style.borderColor = '#ffffff';
+                        line.style.opacity = '0.3';
+                        
+                        setTimeout(() => {
+                            line.style.backgroundColor = '';
+                            line.style.borderColor = '';
+                            line.style.opacity = '0.1';
+                        }, 500);
+                    }, index * 200);
+                });
+            });
+            
+            // Initialize No button position
+            moveNoButton();
+            
+            // Create some initial subtle basketballs
+            createBasketballs(3);
+        });
+    </script>
+</body>
+</html>
